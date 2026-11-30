@@ -113,9 +113,10 @@
     setTimeout(function () { envelope.classList.add("card-out"); }, steps[2]);
     setTimeout(function () {
       document.body.classList.remove("is-closed");
-      document.body.classList.add("is-open");
       document.getElementById("card").removeAttribute("aria-hidden");
       window.scrollTo(0, 0);
+      void document.getElementById("card").offsetHeight;   // let the card appear before it fades in
+      document.body.classList.add("is-open");
       if (window.FX) FX.shower(70);
       sizeCoin();
       document.getElementById("music").hidden = false;
@@ -123,6 +124,17 @@
     }, steps[3]);
   }
   envelope.addEventListener("click", openInvitation);
+
+  /* Seal nudge: if the guest hasn't tapped, a quick soft pop every 10 seconds */
+  (function () {
+    var seal = envelope.querySelector(".seal");
+    if (!seal || reduceMotion) return;
+    seal.addEventListener("animationend", function (e) { if (e.animationName === "sealpop") seal.classList.remove("nudge"); });
+    var timer = setInterval(function () {
+      if (opened) { clearInterval(timer); return; }
+      seal.classList.remove("nudge"); void seal.offsetWidth; seal.classList.add("nudge");
+    }, 10000);
+  })();
   document.getElementById("openBtn").addEventListener("click", openInvitation);
 
   /* ---------------- Music (starts with the tap that opens the envelope) ---------------- */
