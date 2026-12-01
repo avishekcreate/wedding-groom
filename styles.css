@@ -575,3 +575,39 @@ body.is-closed .lang{ opacity:1; pointer-events:auto; }
 .env-card img{ width:18%; }
 .env-card .env-gath{ width:34%; margin-top:0; }
 .env-card-names{ line-height:1.35; }
+
+/* ---------- Venue map: arched frame (jharokha) ---------- */
+:root{ --arch-gold:#B8873A; }
+.venue .map{ display:none; }
+.arch-rule{ display:flex; align-items:center; justify-content:center; gap:10px; margin:22px auto 0; width:min(62%,220px); color:var(--accent); }
+.arch-rule i{ flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--gold)); }
+.arch-rule i:last-child{ transform:scaleX(-1); }
+.arch-fl{ width:15px; height:15px; fill:var(--gold); flex:none; }
+.map-arch{ position:relative; width:min(100%,340px); aspect-ratio:300/340; margin:14px auto 0; filter:drop-shadow(0 10px 18px rgba(40,0,10,.16)); }
+.map-arch > *{ position:absolute; inset:0; }
+.map-bg{ background:var(--tex-paper); -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 300 340%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M10 334V132A30 30 0 0 1 44 92A30 30 0 0 1 90 62A30 30 0 0 1 132 36Q146 28 150 8Q154 28 168 36A30 30 0 0 1 210 62A30 30 0 0 1 256 92A30 30 0 0 1 290 132V334Z%27/%3E%3C/svg%3E") 0 0/100% 100% no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 300 340%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M10 334V132A30 30 0 0 1 44 92A30 30 0 0 1 90 62A30 30 0 0 1 132 36Q146 28 150 8Q154 28 168 36A30 30 0 0 1 210 62A30 30 0 0 1 256 92A30 30 0 0 1 290 132V334Z%27/%3E%3C/svg%3E") 0 0/100% 100% no-repeat; }
+.map-view{ display:block; overflow:hidden; background:#E9DDC4;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 300 340%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M15.6 234V136.7A28.8 28.8 0 0 1 48.2 98.3A28.8 28.8 0 0 1 92.4 69.5A28.8 28.8 0 0 1 132.7 44.6Q146.2 36.9 150 17.7Q153.8 36.9 167.3 44.6A28.8 28.8 0 0 1 207.6 69.5A28.8 28.8 0 0 1 251.8 98.3A28.8 28.8 0 0 1 284.4 136.7V234Z%27/%3E%3C/svg%3E") 0 0/100% 100% no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 300 340%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M15.6 234V136.7A28.8 28.8 0 0 1 48.2 98.3A28.8 28.8 0 0 1 92.4 69.5A28.8 28.8 0 0 1 132.7 44.6Q146.2 36.9 150 17.7Q153.8 36.9 167.3 44.6A28.8 28.8 0 0 1 207.6 69.5A28.8 28.8 0 0 1 251.8 98.3A28.8 28.8 0 0 1 284.4 136.7V234Z%27/%3E%3C/svg%3E") 0 0/100% 100% no-repeat; }
+.map-view iframe{ position:absolute; left:-40px; width:calc(100% + 80px); top:calc(11.2% - 60px); height:calc(57.6% + 140px); border:0; pointer-events:none;
+  filter:sepia(.5) saturate(.62) hue-rotate(-6deg) brightness(1.03) contrast(.92); }
+.map-view::after{ content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(rgba(243,233,213,.18),rgba(243,233,213,.18)); box-shadow:inset 0 0 26px rgba(120,80,30,.22); }
+.map-pin{ position:absolute; left:50%; top:calc(40% + 10px); width:32px; height:44px; transform:translate(-50%,-100%); z-index:2; filter:drop-shadow(0 3px 3px rgba(40,0,10,.35)); }
+.map-frame{ width:100%; height:100%; pointer-events:none; overflow:visible; }
+.map-panel{ top:auto; height:28.6%; bottom:2.4%; left:6%; right:6%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; }
+.map-label{ margin:0; color:#8A5E1E; font-size:14px; letter-spacing:.06em; line-height:1.4; }
+html[lang="bn"] .map-label{ font-family:var(--display); font-size:19px; letter-spacing:0; line-height:1.5; }
+html[lang="en"] .map-label{ font-family:"Cormorant Garamond",serif; font-weight:600; font-size:17px; letter-spacing:.14em; text-transform:uppercase; }
+.venue .map-btn{ margin-top:0; min-height:44px; padding:9px 22px; gap:10px; background:var(--maroon); color:var(--cream); box-shadow:0 0 0 1px var(--gold), 0 0 0 3px rgba(91,19,35,.0), 0 6px 14px rgba(40,0,10,.22); }
+.map-arrow{ font-family:"Cormorant Garamond",serif; font-size:1.1em; line-height:1; }
+.map-credit{ margin:0; font:10px/1.2 system-ui,sans-serif; color:rgba(90,60,30,.55); }
+html[data-theme="bride"] .map-arch{ filter:drop-shadow(0 0 1px rgba(232,205,134,.9)) drop-shadow(0 12px 20px rgba(0,0,0,.3)); }
+html[data-theme="bride"] .arch-rule{ color:var(--gold-light); }
+html[data-theme="bride"] .arch-rule i{ background:linear-gradient(90deg,transparent,var(--gold-light)); }
+html[data-theme="bride"] .arch-fl{ fill:var(--gold-light); }
+@media (max-width:359px){
+  .map-panel{ gap:2px; bottom:3%; }
+  html[lang="bn"] .map-label{ font-size:17px; line-height:1.4; }
+  html[lang="en"] .map-label{ font-size:15px; }
+  .venue .map-btn{ min-height:40px; padding:7px 18px; font-size:15px; }
+  .map-credit{ font-size:9px; }
+}
