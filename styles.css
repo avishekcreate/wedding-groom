@@ -570,3 +570,8 @@ html[data-theme="bride"] .wish-thanks-mark{ color:#A57A2C; }
 body.is-closed .lang{ opacity:1; pointer-events:auto; }
 .lang{ z-index:35; }
 .env-card .env-gath{ width:46%; margin-top:2%; }
+/* keep names + gath bandhan inside the visible part of the card */
+.env-card{ padding-top:4%; gap:2%; }
+.env-card img{ width:18%; }
+.env-card .env-gath{ width:34%; margin-top:0; }
+.env-card-names{ line-height:1.35; }
