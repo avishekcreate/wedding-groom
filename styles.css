@@ -565,3 +565,7 @@ html[data-theme="groom"] .wish-thanks-mark{ color:#E8CD86; }
 html[data-theme="bride"] .wish-thanks{ color:#5B1323; background:url(img/theme/paper.webp) 0 0/320px auto repeat, #F3E9D5;
   box-shadow:0 0 0 2px #E8CD86, 0 0 0 5px #F3E9D5, 0 0 0 6px #C9A04E, 0 14px 28px rgba(0,0,0,.35); }
 html[data-theme="bride"] .wish-thanks-mark{ color:#A57A2C; }
+
+/* language switch also on the envelope screen */
+body.is-closed .lang{ opacity:1; pointer-events:auto; }
+.lang{ z-index:35; }
