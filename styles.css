@@ -548,3 +548,20 @@ html[data-theme="groom"] .datebox-face{ background:var(--tex-velvet); background
   100%{ transform:translate(-50%,-50%) scale(1); }
 }
 @keyframes sealring{ 0%{ opacity:0; transform:scale(.9); } 30%{ opacity:1; } 100%{ opacity:0; transform:scale(1.35); } }
+
+/* ---------- Thank-you after a blessing is sent ---------- */
+#wishForm{ transition:opacity .35s ease, transform .35s ease; }
+#wishForm.is-sent{ opacity:0; transform:translateY(-8px); }
+.wish-thanks{ margin:22px auto 0; padding:28px 22px 26px; border-radius:18px; text-align:center; outline:none;
+  opacity:0; transform:scale(.94); transition:opacity .5s ease, transform .6s cubic-bezier(.3,1.4,.5,1); }
+.wish-thanks.in{ opacity:1; transform:none; }
+.wish-thanks-mark{ display:block; font-size:22px; line-height:1; color:var(--gold); margin-bottom:10px; }
+.wish-thanks-text{ font-family:var(--display); font-style:var(--dstyle); font-size:clamp(22px,6.4vw,27px); line-height:1.7; }
+html[lang="en"] .wish-thanks-text{ font-weight:600; font-size:24px; line-height:1.35; }
+#wishForm[hidden], .wishes .section-note[hidden]{ display:none !important; }
+html[data-theme="groom"] .wish-thanks{ color:#FFF3DD; background:linear-gradient(rgba(91,19,35,.30),rgba(91,19,35,.30)), url(img/theme/velvet.webp) 0 0/260px auto repeat, #5B1323;
+  box-shadow:0 0 0 2px #E8CD86, 0 0 0 5px #6d0f1f, 0 0 0 6px #C9A04E, 0 14px 28px rgba(40,0,10,.3); }
+html[data-theme="groom"] .wish-thanks-mark{ color:#E8CD86; }
+html[data-theme="bride"] .wish-thanks{ color:#5B1323; background:url(img/theme/paper.webp) 0 0/320px auto repeat, #F3E9D5;
+  box-shadow:0 0 0 2px #E8CD86, 0 0 0 5px #F3E9D5, 0 0 0 6px #C9A04E, 0 14px 28px rgba(0,0,0,.35); }
+html[data-theme="bride"] .wish-thanks-mark{ color:#A57A2C; }

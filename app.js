@@ -302,10 +302,24 @@
   var statusEl = document.getElementById("wishStatus");
   var btn = document.getElementById("wishBtn");
   function setStatus(key, cls) { statusEl.textContent = key ? t(key) : ""; statusEl.className = "form-status " + (cls || ""); }
+  function showThanks() {
+    var box = document.getElementById("wishThanks");
+    form.classList.add("is-sent");
+    setTimeout(function () {
+      form.hidden = true;
+      document.querySelector(".wishes .section-note").hidden = true;
+      box.hidden = false;
+      requestAnimationFrame(function () { box.classList.add("in"); });
+      box.focus({ preventScroll: true });
+      box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+      var r = box.getBoundingClientRect();
+      if (window.FX) FX.burst(r.left + r.width / 2, r.top + r.height / 2, .6);
+    }, reduceMotion ? 0 : 350);
+  }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var name = form.name.value.trim(), message = form.message.value.trim();
-    if (form.website.value) { setStatus("sent", "ok"); form.reset(); return; }
+    if (form.website.value) { form.reset(); showThanks(); return; }
     if (!name || !message) { setStatus("needBoth", "err"); (name ? form.message : form.name).focus(); return; }
     btn.disabled = true; btn.textContent = t("sending"); setStatus("", "");
     fetch(W.supabase.url + "/rest/v1/wedding_messages", {
@@ -314,7 +328,8 @@
       body: JSON.stringify({ side: W.side, name: name.slice(0, 80), message: message.slice(0, 1000) })
     }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
-      form.reset(); setStatus("sent", "ok");
+      form.reset(); setStatus("", "");
+      showThanks();
     }).catch(function () { setStatus("failed", "err"); })
       .then(function () { btn.disabled = false; btn.textContent = t("send"); });
   });
