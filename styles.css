@@ -569,3 +569,4 @@ html[data-theme="bride"] .wish-thanks-mark{ color:#A57A2C; }
 /* language switch also on the envelope screen */
 body.is-closed .lang{ opacity:1; pointer-events:auto; }
 .lang{ z-index:35; }
+.env-card .env-gath{ width:46%; margin-top:2%; }
