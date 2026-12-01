@@ -295,7 +295,7 @@
 
   /* ---------------- Map ---------------- */
   document.getElementById("mapFrame").src = "https://maps.google.com/maps?q=" + encodeURIComponent(W.event.mapQuery) + "&z=15&output=embed";
-  document.getElementById("mapLink").href = document.getElementById("mapView").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(W.event.mapQuery);
+  document.getElementById("mapLink").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(W.event.mapQuery);
 
   /* ---------------- Wishes ---------------- */
   var form = document.getElementById("wishForm");

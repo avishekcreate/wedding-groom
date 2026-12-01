@@ -611,3 +611,12 @@ html[data-theme="bride"] .arch-fl{ fill:var(--gold-light); }
   .venue .map-btn{ min-height:40px; padding:7px 18px; font-size:15px; }
   .map-credit{ font-size:9px; }
 }
+/* map v2: full map inside the arch, normal Google colours, button on the bottom border */
+.map-arch{ filter:none; margin-bottom:30px; }
+html[data-theme="bride"] .map-arch{ filter:none; }
+.map-view{ background:#E5E3DF; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 300 340%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M15.6 330.6V136.7A28.8 28.8 0 0 1 48.2 98.3A28.8 28.8 0 0 1 92.4 69.5A28.8 28.8 0 0 1 132.7 44.6Q146.2 36.9 150 17.7Q153.8 36.9 167.3 44.6A28.8 28.8 0 0 1 207.6 69.5A28.8 28.8 0 0 1 251.8 98.3A28.8 28.8 0 0 1 284.4 136.7V330.6Z%27/%3E%3C/svg%3E") 0 0/100% 100% no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 300 340%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M15.6 330.6V136.7A28.8 28.8 0 0 1 48.2 98.3A28.8 28.8 0 0 1 92.4 69.5A28.8 28.8 0 0 1 132.7 44.6Q146.2 36.9 150 17.7Q153.8 36.9 167.3 44.6A28.8 28.8 0 0 1 207.6 69.5A28.8 28.8 0 0 1 251.8 98.3A28.8 28.8 0 0 1 284.4 136.7V330.6Z%27/%3E%3C/svg%3E") 0 0/100% 100% no-repeat; }
+.map-view::after{ display:none; }
+.map-view iframe{ top:-120px; height:calc(100% + 200px); filter:none; pointer-events:auto; }
+.map-arch > .map-btn{ position:absolute; inset:auto; left:50%; bottom:0; transform:translate(-50%,50%); z-index:3; white-space:nowrap; margin:0; }
+.map-arch > .map-btn:active{ transform:translate(-50%,calc(50% + 1px)); }
+.venue .map-credit{ margin:6px 0 0; text-align:center; color:var(--ink-soft); opacity:.6; }
