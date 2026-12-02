@@ -16,15 +16,20 @@
 
   $("loginForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    var email = $("email").value.trim().toLowerCase();
-    if (!email) return;
+    var email = $("email").value.trim().toLowerCase(), pw = $("pw").value;
+    if (!email || !pw) return;
     $("loginBtn").disabled = true;
-    sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.origin + location.pathname } })
+    note($("loginNote"), "");
+    sb.auth.signInWithPassword({ email: email, password: pw })
       .then(function (r) {
         if (r.error) throw r.error;
-        note($("loginNote"), "ইমেলে একটি লগইন লিঙ্ক পাঠানো হয়েছে। এই ফোন বা কম্পিউটারেই লিঙ্কটি খুলুন।", "ok");
+        $("pw").value = "";
+        showApp();
       })
-      .catch(function (err) { note($("loginNote"), "লিঙ্ক পাঠানো যায়নি: " + (err.message || err), "err"); })
+      .catch(function (err) {
+        var m = String(err.message || err);
+        note($("loginNote"), /invalid/i.test(m) ? "আইডি বা পাসওয়ার্ড ভুল। আবার চেষ্টা করুন।" : "লগইন করা যায়নি: " + m, "err");
+      })
       .then(function () { $("loginBtn").disabled = false; });
   });
 
@@ -122,6 +127,6 @@
   $("logout").addEventListener("click", function () { sb.auth.signOut().then(showLogin); });
   setInterval(function () { if (!$("appPanel").hidden && !document.hidden) load(); }, 60000);
 
-  sb.auth.onAuthStateChange(function (event, session) { if (event === "SIGNED_IN" && session) showApp(); });
+  sb.auth.onAuthStateChange(function (event, session) { if (event === "SIGNED_IN" && session && $("appPanel").hidden) showApp(); });
   sb.auth.getSession().then(function (r) { if (r.data && r.data.session) showApp(); else showLogin(); });
 })();

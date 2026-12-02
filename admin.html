@@ -8,13 +8,13 @@
 <title>আশীর্বাদ বার্তা</title>
 <link rel="stylesheet" href="styles.css?v=4e14c507">
 <style>
-  body{ background:var(--cream); color:#3A0B16; }
+  html[data-theme] body{ background:var(--tex-paper); background-attachment:scroll; color:#3A0B16; }
   .admin{ max-width:760px; margin:0 auto; padding:32px 18px 60px; }
   .admin h1{ font-family:"Lipishree",serif; font-weight:400; color:var(--maroon); font-size:40px; line-height:1.6; text-align:center; margin:0; }
   .sub{ text-align:center; color:#6B3A44; font-size:15px; margin:0; }
   .panel{ margin-top:22px; padding:20px; border-radius:16px; background:#FFFDF8; box-shadow:0 0 0 1px rgba(201,160,78,.6), 0 8px 20px rgba(40,0,10,.06); }
   label{ display:block; font-weight:600; color:var(--maroon); font-size:15px; margin-bottom:6px; }
-  input[type=email], input[type=search]{ width:100%; font:16px/1.6 "Noto Serif Bengali",serif; padding:10px 14px; border-radius:12px; border:1px solid rgba(201,160,78,.75); background:#fff; color:#3A0B16; }
+  input[type=email], input[type=password], input[type=search]{ width:100%; font:16px/1.6 "Noto Serif Bengali",serif; padding:10px 14px; border-radius:12px; border:1px solid rgba(201,160,78,.75); background:#fff; color:#3A0B16; }
   .btn{ margin-top:14px; }
   .row{ display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
   .stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
@@ -50,9 +50,11 @@
 
   <section class="panel" id="loginPanel" hidden>
     <form id="loginForm">
-      <label for="email">আপনার ইমেল</label>
-      <input id="email" type="email" autocomplete="email" required>
-      <button class="btn" type="submit" id="loginBtn">লগইন লিঙ্ক পাঠান</button>
+      <label for="email">অ্যাডমিন আইডি</label>
+      <input id="email" type="email" autocomplete="username" value="avishek.create@gmail.com" required>
+      <label for="pw" style="margin-top:12px">পাসওয়ার্ড</label>
+      <input id="pw" type="password" inputmode="numeric" autocomplete="current-password" required>
+      <button class="btn" type="submit" id="loginBtn">লগইন করুন</button>
     </form>
     <p class="note" id="loginNote" role="status"></p>
   </section>
@@ -84,6 +86,6 @@
     </div>
   </section>
 </main>
-<script src="admin.js?v=f717a510"></script>
+<script src="admin.js?v=1ed0fde1"></script>
 </body>
 </html>
