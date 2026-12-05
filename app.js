@@ -25,6 +25,7 @@
       days: "দিন", hours: "ঘণ্টা", minutes: "মিনিট", seconds: "সেকেন্ড",
       venueTitle: "অনুষ্ঠানস্থল",
       directions: "পথনির্দেশ দেখুন",
+      scrollHint: "নিচে স্ক্রোল করুন",
       wishTitle: "আশীর্বাদ পাঠান",
       wishNote: "নবদম্পতির জন্য দু-লাইন লিখে পাঠান।",
       yourName: "আপনার নাম", yourWish: "আপনার শুভেচ্ছা", send: "আশীর্বাদ পাঠান", sending: "পাঠানো হচ্ছে…",
@@ -52,6 +53,7 @@
       days: "days", hours: "hours", minutes: "minutes", seconds: "seconds",
       venueTitle: "Venue",
       directions: "Get directions",
+      scrollHint: "Scroll down",
       wishTitle: "Send your blessings",
       wishNote: "Write a few lines for the couple.",
       yourName: "Your name", yourWish: "Your wishes", send: "Send blessings", sending: "Sending…",
@@ -121,19 +123,42 @@
       sizeCoin();
       document.getElementById("music").hidden = false;
       startReveals();
+      setTimeout(watchScroll, 300);
     }, steps[3]);
   }
   envelope.addEventListener("click", openInvitation);
 
-  /* Seal nudge: if the guest hasn't tapped, a quick soft pop every 10 seconds */
+  /* Scroll hint: if the guest doesn't touch or scroll for 5 s after the card opens, show "scroll down".
+     Any touch hides it; it never comes back once they have scrolled down the card. */
+  function watchScroll() {
+    var hint = document.getElementById("scrollHint");
+    if (!hint) return;
+    var last = Date.now(), done = false;
+    function hide() { hint.classList.remove("show"); }
+    function active() {
+      last = Date.now(); hide();
+      if (window.scrollY > 120) { done = true; clearInterval(loop); hint.remove(); }
+    }
+    ["scroll", "touchstart", "touchmove", "wheel", "pointerdown", "keydown"].forEach(function (ev) {
+      window.addEventListener(ev, active, { passive: true });
+    });
+    var loop = setInterval(function () {
+      if (done || document.hidden) return;
+      if (Date.now() - last > 5000) hint.classList.add("show");
+    }, 400);
+  }
+
+  /* Seal nudge: a clear pop with a tapping finger, first after 1.5 s, then every 10 s until tapped */
   (function () {
     var seal = envelope.querySelector(".seal");
-    if (!seal || reduceMotion) return;
+    if (!seal) return;
     seal.addEventListener("animationend", function (e) { if (e.animationName === "sealpop") seal.classList.remove("nudge"); });
-    var timer = setInterval(function () {
+    function pop() {
       if (opened) { clearInterval(timer); return; }
       seal.classList.remove("nudge"); void seal.offsetWidth; seal.classList.add("nudge");
-    }, 10000);
+    }
+    var timer = setInterval(pop, 10000);
+    setTimeout(pop, 1500);
   })();
   document.getElementById("openBtn").addEventListener("click", openInvitation);
 

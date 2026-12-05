@@ -620,3 +620,51 @@ html[data-theme="bride"] .map-arch{ filter:none; }
 .map-arch > .map-btn{ position:absolute; inset:auto; left:50%; bottom:0; transform:translate(-50%,50%); z-index:3; white-space:nowrap; margin:0; }
 .map-arch > .map-btn:active{ transform:translate(-50%,calc(50% + 1px)); }
 .venue .map-credit{ margin:6px 0 0; text-align:center; color:var(--ink-soft); opacity:.6; }
+
+/* ---------- Seal nudge v2: bigger pop, double gold ring, tapping finger ---------- */
+.seal.nudge{ animation:sealpop2 1.3s cubic-bezier(.3,1.5,.5,1) both; }
+.seal.nudge::after{ animation:sealring2 1.3s ease-out both; }
+.seal::before{ content:""; position:absolute; inset:-6%; border-radius:50%; pointer-events:none; opacity:0;
+  box-shadow:0 0 0 2px rgba(255,236,180,.9), 0 0 22px 6px rgba(255,214,120,.55); }
+.seal.nudge::before{ animation:sealring2 1.3s .35s ease-out both; }
+@keyframes sealpop2{
+  0%{ transform:translate(-50%,-50%) scale(1); }
+  18%{ transform:translate(-50%,-50%) scale(1.22); }
+  32%{ transform:translate(-50%,-50%) scale(.95); }
+  48%{ transform:translate(-50%,-50%) scale(1.14); }
+  64%{ transform:translate(-50%,-50%) scale(.98); }
+  100%{ transform:translate(-50%,-50%) scale(1); }
+}
+@keyframes sealring2{ 0%{ opacity:0; transform:scale(.9); } 25%{ opacity:1; } 100%{ opacity:0; transform:scale(1.7); } }
+.tap-hand{ position:absolute; z-index:3; width:46%; left:62%; top:58%; opacity:0; pointer-events:none;
+  transform:rotate(-18deg); transform-origin:30% 10%; filter:drop-shadow(0 3px 4px rgba(30,0,8,.4)); }
+.seal.nudge .tap-hand{ animation:taphand 1.3s ease-in-out both; }
+@keyframes taphand{
+  0%{ opacity:0; transform:translate(30%,30%) rotate(-18deg); }
+  15%{ opacity:1; transform:translate(0,0) rotate(-18deg) scale(1); }
+  28%{ transform:translate(-4%,-4%) rotate(-18deg) scale(.86); }
+  42%{ transform:translate(0,0) rotate(-18deg) scale(1); }
+  56%{ transform:translate(-4%,-4%) rotate(-18deg) scale(.86); }
+  70%{ opacity:1; transform:translate(0,0) rotate(-18deg) scale(1); }
+  100%{ opacity:0; transform:translate(20%,20%) rotate(-18deg); }
+}
+.envelope.is-pressed .tap-hand, .envelope.is-opening .tap-hand{ display:none; }
+
+/* ---------- Scroll hint after the card opens ---------- */
+.scroll-hint{ position:fixed; z-index:22; left:50%; bottom:max(22px, env(safe-area-inset-bottom)); transform:translate(-50%,16px);
+  display:flex; flex-direction:column; align-items:center; gap:4px; padding:12px 20px 10px; border-radius:22px;
+  background:rgba(58,11,22,.82); color:#FFF3DD; box-shadow:0 0 0 1px rgba(232,205,134,.7), 0 10px 26px rgba(20,0,6,.35);
+  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+  opacity:0; visibility:hidden; pointer-events:none; transition:opacity .45s, transform .45s, visibility 0s .45s; }
+.scroll-hint.show{ opacity:1; visibility:visible; transform:translate(-50%,0); transition:opacity .45s, transform .45s; }
+html[data-theme="bride"] .scroll-hint{ background:rgba(243,233,213,.92); color:var(--maroon); box-shadow:0 0 0 1px rgba(154,107,31,.7), 0 10px 26px rgba(20,0,6,.3); }
+.sh-mouse{ width:24px; height:38px; border:2.5px solid currentColor; border-radius:13px; position:relative; }
+.sh-mouse i{ position:absolute; left:50%; top:6px; width:4px; height:8px; margin-left:-2px; border-radius:2px; background:currentColor; animation:shwheel 1.5s ease-in-out infinite; }
+.sh-arrows{ display:flex; flex-direction:column; align-items:center; margin-top:-2px; }
+.sh-arrows b{ width:10px; height:10px; border-right:2.5px solid currentColor; border-bottom:2.5px solid currentColor; transform:rotate(45deg); margin-top:-3px; animation:sharrow 1.5s infinite; }
+.sh-arrows b:last-child{ animation-delay:.2s; }
+.sh-text{ font:600 14px/1.5 var(--text); white-space:nowrap; }
+html[lang="bn"] .sh-text{ font-family:var(--display); font-weight:400; font-size:18px; line-height:1.6; }
+html[lang="en"] .sh-text{ font-family:"Cormorant Garamond",serif; font-size:17px; }
+@keyframes shwheel{ 0%{ opacity:0; transform:translateY(0); } 25%{ opacity:1; } 75%{ opacity:1; transform:translateY(10px); } 100%{ opacity:0; transform:translateY(12px); } }
+@keyframes sharrow{ 0%,100%{ opacity:.25; } 50%{ opacity:1; } }
