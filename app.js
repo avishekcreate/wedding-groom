@@ -148,17 +148,16 @@
     }, 400);
   }
 
-  /* Seal nudge: a clear pop with a tapping finger, first after 1.5 s, then every 10 s until tapped */
+  /* Seal nudge: a clear pop with a tapping finger, first after 10 s, then every 10 s until tapped */
   (function () {
     var seal = envelope.querySelector(".seal");
     if (!seal) return;
-    seal.addEventListener("animationend", function (e) { if (e.animationName === "sealpop") seal.classList.remove("nudge"); });
+    seal.addEventListener("animationend", function (e) { if (e.animationName === "sealpop2") seal.classList.remove("nudge"); });
     function pop() {
       if (opened) { clearInterval(timer); return; }
       seal.classList.remove("nudge"); void seal.offsetWidth; seal.classList.add("nudge");
     }
     var timer = setInterval(pop, 10000);
-    setTimeout(pop, 1500);
   })();
   document.getElementById("openBtn").addEventListener("click", openInvitation);
 
